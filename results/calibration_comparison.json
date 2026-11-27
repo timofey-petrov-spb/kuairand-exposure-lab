@@ -1,0 +1,528 @@
+{
+  "protocol": {
+    "target": "Recorded response to a video exposure (is_click)",
+    "hgb_fit": "Original training split and fixed HGB parameters",
+    "calibration_fit": "Fit a single logit intercept on the original validation split; validation diagnostics are in-sample for the offset.",
+    "evaluation": "Retrospective audit on the previously evaluated test period; no fresh holdout.",
+    "ece": "Exposure-weighted absolute forecast versus response gap, using ten fixed equal-width probability bins. Intervals include the lower edge; the final interval also includes 1.",
+    "test_uncertainty": "Paired user-level bootstrap for fixed forecasts; it does not refit HGB or the offset.",
+    "bootstrap_replicates": 1000,
+    "bootstrap_seed": 42
+  },
+  "logit_offset": 0.1632517859471772,
+  "validation_at_calibration_fit": {
+    "coverage": {
+      "rows": 304185,
+      "users": 23500,
+      "positive_rows": 55077,
+      "positive_rate": 0.18106415503723064,
+      "first_timestamp_utc": "2022-05-01T16:00:05.899000+00:00",
+      "last_timestamp_utc": "2022-05-04T15:59:59.193000+00:00"
+    },
+    "models": {
+      "historical_item_ctr": {
+        "log_loss": 0.45523502127425514,
+        "roc_auc": 0.6391561486977161,
+        "average_precision": 0.27963827701547994,
+        "brier_score": 0.14276381934940405,
+        "mean_forecast": 0.1691562370301794,
+        "observed_response_rate": 0.18106415503723064,
+        "ece": 0.01190791800705124,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "rows": 50660,
+            "mean_forecast": 0.08021960821365985,
+            "observed_response_rate": 0.09214370311883142
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "rows": 164814,
+            "mean_forecast": 0.14712740006232358,
+            "observed_response_rate": 0.15656436953171454
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "rows": 71223,
+            "mean_forecast": 0.23999565542279833,
+            "observed_response_rate": 0.2561110877104306
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "rows": 15832,
+            "mean_forecast": 0.33647272687079693,
+            "observed_response_rate": 0.35301920161697825
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "rows": 1594,
+            "mean_forecast": 0.43280466072906365,
+            "observed_response_rate": 0.4623588456712672
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "rows": 62,
+            "mean_forecast": 0.5172885137219583,
+            "observed_response_rate": 0.6129032258064516
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "rows": 0,
+            "mean_forecast": null,
+            "observed_response_rate": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "rows": 0,
+            "mean_forecast": null,
+            "observed_response_rate": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "rows": 0,
+            "mean_forecast": null,
+            "observed_response_rate": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "rows": 0,
+            "mean_forecast": null,
+            "observed_response_rate": null
+          }
+        ]
+      },
+      "hist_gradient_boosting": {
+        "log_loss": 0.4222329249303519,
+        "roc_auc": 0.7301401467797344,
+        "average_precision": 0.3868161209493764,
+        "brier_score": 0.1323047163848848,
+        "mean_forecast": 0.160530576876584,
+        "observed_response_rate": 0.18106415503723064,
+        "ece": 0.020533578160646215,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "rows": 116895,
+            "mean_forecast": 0.06082909906164814,
+            "observed_response_rate": 0.07156850164677703
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "rows": 101721,
+            "mean_forecast": 0.14320813267550017,
+            "observed_response_rate": 0.16476440459688757
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "rows": 47663,
+            "mean_forecast": 0.24375606743462472,
+            "observed_response_rate": 0.2757694647840044
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "rows": 21848,
+            "mean_forecast": 0.3435746740031358,
+            "observed_response_rate": 0.37792932991578176
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "rows": 9523,
+            "mean_forecast": 0.44433084369086107,
+            "observed_response_rate": 0.4833560852672477
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "rows": 4404,
+            "mean_forecast": 0.5418156382379345,
+            "observed_response_rate": 0.5658492279745686
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "rows": 1669,
+            "mean_forecast": 0.6410143199938448,
+            "observed_response_rate": 0.6626722588376274
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "rows": 446,
+            "mean_forecast": 0.7357759071373717,
+            "observed_response_rate": 0.7511210762331838
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "rows": 16,
+            "mean_forecast": 0.8130599268724559,
+            "observed_response_rate": 0.875
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "rows": 0,
+            "mean_forecast": null,
+            "observed_response_rate": null
+          }
+        ]
+      },
+      "hist_gradient_boosting_logit_offset": {
+        "log_loss": 0.4205322875505915,
+        "roc_auc": 0.7301401467797344,
+        "average_precision": 0.3868161209493764,
+        "brier_score": 0.13179783539132656,
+        "mean_forecast": 0.18106415503723056,
+        "observed_response_rate": 0.18106415503723064,
+        "ece": 0.001542607656857214,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "rows": 97532,
+            "mean_forecast": 0.06338404691040056,
+            "observed_response_rate": 0.06413279744083993
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "rows": 103221,
+            "mean_forecast": 0.14520587999410542,
+            "observed_response_rate": 0.14519332306410518
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "rows": 53408,
+            "mean_forecast": 0.24479029560097065,
+            "observed_response_rate": 0.24779059316956262
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "rows": 27465,
+            "mean_forecast": 0.3440293100185751,
+            "observed_response_rate": 0.3405425086473694
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "rows": 12948,
+            "mean_forecast": 0.4431121366958627,
+            "observed_response_rate": 0.44176706827309237
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "rows": 6250,
+            "mean_forecast": 0.5442306047583937,
+            "observed_response_rate": 0.5368
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "rows": 2497,
+            "mean_forecast": 0.6418340455462219,
+            "observed_response_rate": 0.6123348017621145
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "rows": 802,
+            "mean_forecast": 0.73820583430424,
+            "observed_response_rate": 0.7381546134663342
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "rows": 62,
+            "mean_forecast": 0.8169028101239888,
+            "observed_response_rate": 0.8387096774193549
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "rows": 0,
+            "mean_forecast": null,
+            "observed_response_rate": null
+          }
+        ]
+      }
+    }
+  },
+  "retrospective_test": {
+    "coverage": {
+      "rows": 418677,
+      "users": 24455,
+      "positive_rows": 75986,
+      "positive_rate": 0.18149074346094962,
+      "first_timestamp_utc": "2022-05-04T16:00:01.904000+00:00",
+      "last_timestamp_utc": "2022-05-08T15:52:08.763000+00:00"
+    },
+    "models": {
+      "historical_item_ctr": {
+        "log_loss": 0.4539494597125086,
+        "roc_auc": 0.6447508693186009,
+        "average_precision": 0.285693905743715,
+        "brier_score": 0.1424385064020454,
+        "mean_forecast": 0.17433536224361798,
+        "observed_response_rate": 0.18149074346094962,
+        "ece": 0.007155381217331626,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "rows": 66491,
+            "mean_forecast": 0.07952331953004821,
+            "observed_response_rate": 0.08701929584455038
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "rows": 219363,
+            "mean_forecast": 0.14777360244616294,
+            "observed_response_rate": 0.15290181115320267
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "rows": 102135,
+            "mean_forecast": 0.24065026066073553,
+            "observed_response_rate": 0.2492583345572037
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "rows": 26850,
+            "mean_forecast": 0.3360269491488263,
+            "observed_response_rate": 0.3518435754189944
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "rows": 3463,
+            "mean_forecast": 0.42915576290196156,
+            "observed_response_rate": 0.44239099047069014
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "rows": 375,
+            "mean_forecast": 0.5313501377105713,
+            "observed_response_rate": 0.592
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "rows": 0,
+            "mean_forecast": null,
+            "observed_response_rate": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "rows": 0,
+            "mean_forecast": null,
+            "observed_response_rate": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "rows": 0,
+            "mean_forecast": null,
+            "observed_response_rate": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "rows": 0,
+            "mean_forecast": null,
+            "observed_response_rate": null
+          }
+        ]
+      },
+      "hist_gradient_boosting": {
+        "log_loss": 0.4191551698046737,
+        "roc_auc": 0.7427466677390511,
+        "average_precision": 0.4057768486801767,
+        "brier_score": 0.13130754358089727,
+        "mean_forecast": 0.14940878752545003,
+        "observed_response_rate": 0.18149074346094962,
+        "ece": 0.032082858881451286,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "rows": 179159,
+            "mean_forecast": 0.05794235458103025,
+            "observed_response_rate": 0.07198075452530991
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "rows": 135414,
+            "mean_forecast": 0.14250823382756142,
+            "observed_response_rate": 0.17451666740514274
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "rows": 59316,
+            "mean_forecast": 0.24364453972369662,
+            "observed_response_rate": 0.29943017061163935
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "rows": 25335,
+            "mean_forecast": 0.34311140305625243,
+            "observed_response_rate": 0.4217880402605092
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "rows": 11543,
+            "mean_forecast": 0.4461622357066344,
+            "observed_response_rate": 0.5159837130728581
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "rows": 5475,
+            "mean_forecast": 0.5438171192437059,
+            "observed_response_rate": 0.6047488584474886
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "rows": 2013,
+            "mean_forecast": 0.6434657432547365,
+            "observed_response_rate": 0.7029309488325882
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "rows": 412,
+            "mean_forecast": 0.7277591336400443,
+            "observed_response_rate": 0.779126213592233
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "rows": 10,
+            "mean_forecast": 0.8189021350979395,
+            "observed_response_rate": 0.8
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "rows": 0,
+            "mean_forecast": null,
+            "observed_response_rate": null
+          }
+        ]
+      },
+      "hist_gradient_boosting_logit_offset": {
+        "log_loss": 0.41547480358815103,
+        "roc_auc": 0.7427466677390511,
+        "average_precision": 0.4057768486801767,
+        "brier_score": 0.13012072437353794,
+        "mean_forecast": 0.1687776698532183,
+        "observed_response_rate": 0.18149074346094962,
+        "ece": 0.01273630448595705,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "rows": 150987,
+            "mean_forecast": 0.0598573089898186,
+            "observed_response_rate": 0.06412472596978548
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "rows": 139645,
+            "mean_forecast": 0.1437216058162257,
+            "observed_response_rate": 0.15266568799455763
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "rows": 68035,
+            "mean_forecast": 0.24373900540863758,
+            "observed_response_rate": 0.26580436540016167
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "rows": 33126,
+            "mean_forecast": 0.34286370571062724,
+            "observed_response_rate": 0.37728672341967034
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "rows": 14895,
+            "mean_forecast": 0.44377837140533183,
+            "observed_response_rate": 0.47458878818395434
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "rows": 7865,
+            "mean_forecast": 0.5430956826016599,
+            "observed_response_rate": 0.5783852511125238
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "rows": 3162,
+            "mean_forecast": 0.6408147785550946,
+            "observed_response_rate": 0.6495888678051865
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "rows": 928,
+            "mean_forecast": 0.7322383010769264,
+            "observed_response_rate": 0.7629310344827587
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "rows": 34,
+            "mean_forecast": 0.8195034471053537,
+            "observed_response_rate": 0.6764705882352942
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "rows": 0,
+            "mean_forecast": null,
+            "observed_response_rate": null
+          }
+        ]
+      }
+    },
+    "delta_log_loss_calibrated_minus_original": -0.00368036621652264,
+    "delta_log_loss_95pct_user_bootstrap_interval": [
+      -0.00394933640323206,
+      -0.003431623527072029
+    ]
+  }
+}
