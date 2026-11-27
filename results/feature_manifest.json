@@ -1,0 +1,47 @@
+{
+  "model_features": [
+    "global_prior_ctr",
+    "tab_ctr",
+    "tab_log_n",
+    "item_ctr",
+    "item_log_n",
+    "item_seen",
+    "user_ctr",
+    "user_log_n",
+    "user_tab_ctr",
+    "user_tab_log_n",
+    "item_tab_ctr",
+    "item_tab_log_n",
+    "item_last_3d_ctr",
+    "item_last_3d_log_n",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "history": "Only earlier dates formed from event timestamps at UTC+08:00. Within-day event and click labels are excluded.",
+  "logged_context": "time of day from event timestamp; tab used only as a key for historical rates",
+  "earlier_holdout_feedback": "Past days of validation/test update history, model weights stay fixed.",
+  "prior_weight": 20,
+  "empty_day_one_prior": 0.1,
+  "item_recent_days": 3,
+  "split_rule": "first 60% of distinct logged dates for train, next 20% validation, last 20% test",
+  "splits": {
+    "test": {
+      "rows": 418677,
+      "users": 24455,
+      "first_date": 20220505,
+      "last_date": 20220508
+    },
+    "train": {
+      "rows": 463197,
+      "users": 24142,
+      "first_date": 20220422,
+      "last_date": 20220501
+    },
+    "validation": {
+      "rows": 304185,
+      "users": 23500,
+      "first_date": 20220502,
+      "last_date": 20220504
+    }
+  }
+}

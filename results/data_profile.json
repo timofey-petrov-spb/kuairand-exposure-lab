@@ -1,0 +1,45 @@
+{
+  "excluded_is_rand_zero": 0,
+  "exposure_rows": 1186059,
+  "is_click_counts": {
+    "0": 977125,
+    "1": 208934
+  },
+  "native_date_counts": {
+    "20220422": 24849,
+    "20220423": 52359,
+    "20220424": 44441,
+    "20220425": 41837,
+    "20220426": 42367,
+    "20220427": 41737,
+    "20220428": 40748,
+    "20220429": 49595,
+    "20220430": 62716,
+    "20220501": 62044,
+    "20220502": 85874,
+    "20220503": 109627,
+    "20220504": 108543,
+    "20220505": 97170,
+    "20220506": 103245,
+    "20220507": 103982,
+    "20220508": 114925
+  },
+  "native_date_vs_utc_plus_8_mismatches": 8627,
+  "native_hour_vs_utc_plus_8_mismatches": 200824,
+  "native_tab_counts": {
+    "1": 1178025,
+    "2": 764,
+    "11": 6755,
+    "14": 515
+  },
+  "outcome": "Native is_click, indicating a click or valid play depending on the interface.",
+  "source_md5": "0820331067a3784d9691136f772b35a7",
+  "source_member": "KuaiRand-Pure/data/log_random_4_22_to_5_08_pure.csv",
+  "source_rows": 1186059,
+  "source_sha256": "c814bf6f3624c0cfae83c57de3df26b2ed206e5c57bab4c4dcbfabbabe20cbf0",
+  "source_url": "https://zenodo.org/records/10439422/files/KuaiRand-Pure.tar.gz",
+  "timestamp_max_ms": 1652025128763,
+  "timestamp_min_ms": 1650595332831,
+  "users": 27285,
+  "videos": 7583
+}

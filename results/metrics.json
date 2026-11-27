@@ -1,0 +1,214 @@
+{
+  "target": "logged is_click (click or valid play, depending on interface)",
+  "primary_metric": "exposure-level log loss",
+  "selection": "lowest validation log loss among models fitted on the training split",
+  "baseline": "provided past-only historical item CTR with shrinkage",
+  "model_features": [
+    "global_prior_ctr",
+    "tab_ctr",
+    "tab_log_n",
+    "item_ctr",
+    "item_log_n",
+    "item_seen",
+    "user_ctr",
+    "user_log_n",
+    "user_tab_ctr",
+    "user_tab_log_n",
+    "item_tab_ctr",
+    "item_tab_log_n",
+    "item_last_3d_ctr",
+    "item_last_3d_log_n",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "probability_floor_for_log_loss": 1e-07,
+  "splits": {
+    "train": {
+      "rows": 463197,
+      "users": 24142,
+      "positive_rows": 77871,
+      "positive_rate": 0.1681163738107112,
+      "first_timestamp_utc": "2022-04-22T02:42:12.831000+00:00",
+      "last_timestamp_utc": "2022-05-01T15:59:59.646000+00:00"
+    },
+    "validation": {
+      "rows": 304185,
+      "users": 23500,
+      "positive_rows": 55077,
+      "positive_rate": 0.18106415503723064,
+      "first_timestamp_utc": "2022-05-01T16:00:05.899000+00:00",
+      "last_timestamp_utc": "2022-05-04T15:59:59.193000+00:00"
+    },
+    "test": {
+      "rows": 418677,
+      "users": 24455,
+      "positive_rows": 75986,
+      "positive_rate": 0.18149074346094962,
+      "first_timestamp_utc": "2022-05-04T16:00:01.904000+00:00",
+      "last_timestamp_utc": "2022-05-08T15:52:08.763000+00:00"
+    }
+  },
+  "validation": {
+    "historical_item_ctr": {
+      "log_loss": 0.45523502127425514,
+      "roc_auc": 0.6391561486977161,
+      "average_precision": 0.27963827701547994,
+      "brier_score": 0.14276381934940405
+    },
+    "logistic_regression": {
+      "log_loss": 0.4231258621872387,
+      "roc_auc": 0.7282768080445157,
+      "average_precision": 0.3857585765146549,
+      "brier_score": 0.13261142493835437
+    },
+    "hist_gradient_boosting": {
+      "log_loss": 0.4222329249303519,
+      "roc_auc": 0.7301401467797344,
+      "average_precision": 0.3868161209493764,
+      "brier_score": 0.1323047163848848
+    }
+  },
+  "selected_model": "hist_gradient_boosting",
+  "user_history_ablation": {
+    "estimator": "hist_gradient_boosting",
+    "split": "validation",
+    "rows": 304185,
+    "removed_columns": [
+      "user_ctr",
+      "user_log_n",
+      "user_tab_ctr",
+      "user_tab_log_n"
+    ],
+    "full_log_loss": 0.4222329249303519,
+    "without_user_history_log_loss": 0.4607676744100584,
+    "delta_log_loss_full_minus_without": -0.03853474947970648,
+    "delta_log_loss_95pct_user_bootstrap_interval": [
+      -0.040538829450906796,
+      -0.036673375188764346
+    ],
+    "bootstrap_replicates": 1000,
+    "bootstrap_seed": 42
+  },
+  "test": {
+    "metrics": {
+      "historical_item_ctr": {
+        "log_loss": 0.4539494597125086,
+        "roc_auc": 0.6447508693186009,
+        "average_precision": 0.285693905743715,
+        "brier_score": 0.1424385064020454
+      },
+      "hist_gradient_boosting": {
+        "log_loss": 0.4191551698046737,
+        "roc_auc": 0.7427466677390511,
+        "average_precision": 0.4057768486801767,
+        "brier_score": 0.13130754358089727
+      }
+    },
+    "delta_log_loss_model_minus_baseline": -0.03479428990783504,
+    "delta_log_loss_95pct_user_bootstrap_interval": [
+      -0.036682019739863396,
+      -0.032912562311465145
+    ],
+    "bootstrap_replicates": 1000,
+    "bootstrap_unit": "user",
+    "bootstrap_seed": 42,
+    "support_cohorts": {
+      "item_cold": {
+        "coverage": {
+          "rows": 21,
+          "users": 21,
+          "positive_rows": 3,
+          "positive_rate": 0.14285714285714285,
+          "first_timestamp_utc": "2022-05-05T14:16:18.877000+00:00",
+          "last_timestamp_utc": "2022-05-08T15:02:11.894000+00:00"
+        },
+        "metrics": {
+          "historical_item_ctr": {
+            "log_loss": 0.41370305834244514,
+            "roc_auc": 0.5277777777777778,
+            "average_precision": 0.16666666666666666,
+            "brier_score": 0.12342969373886119
+          },
+          "hist_gradient_boosting": {
+            "log_loss": 0.36826420582157005,
+            "roc_auc": 0.7222222222222223,
+            "average_precision": 0.2777777777777778,
+            "brier_score": 0.12263281289427515
+          }
+        }
+      },
+      "item_warm": {
+        "coverage": {
+          "rows": 418656,
+          "users": 24455,
+          "positive_rows": 75983,
+          "positive_rate": 0.1814926813421998,
+          "first_timestamp_utc": "2022-05-04T16:00:01.904000+00:00",
+          "last_timestamp_utc": "2022-05-08T15:52:08.763000+00:00"
+        },
+        "metrics": {
+          "historical_item_ctr": {
+            "log_loss": 0.4539514784926739,
+            "roc_auc": 0.6447546183736625,
+            "average_precision": 0.28569771917029985,
+            "brier_score": 0.14243945989385234
+          },
+          "hist_gradient_boosting": {
+            "log_loss": 0.4191577225215666,
+            "roc_auc": 0.7427463377111055,
+            "average_precision": 0.4057871357544913,
+            "brier_score": 0.13130797870984423
+          }
+        }
+      },
+      "user_cold": {
+        "coverage": {
+          "rows": 6700,
+          "users": 1028,
+          "positive_rows": 1158,
+          "positive_rate": 0.17283582089552238,
+          "first_timestamp_utc": "2022-05-04T16:01:17.420000+00:00",
+          "last_timestamp_utc": "2022-05-08T15:51:18.408000+00:00"
+        },
+        "metrics": {
+          "historical_item_ctr": {
+            "log_loss": 0.442885134823172,
+            "roc_auc": 0.6343757265136258,
+            "average_precision": 0.27950183602906625,
+            "brier_score": 0.13766887402175015
+          },
+          "hist_gradient_boosting": {
+            "log_loss": 0.4405007015812088,
+            "roc_auc": 0.6456014333003618,
+            "average_precision": 0.2772469623747261,
+            "brier_score": 0.13770484731543484
+          }
+        }
+      },
+      "user_warm": {
+        "coverage": {
+          "rows": 411977,
+          "users": 24373,
+          "positive_rows": 74828,
+          "positive_rate": 0.18163149884580934,
+          "first_timestamp_utc": "2022-05-04T16:00:01.904000+00:00",
+          "last_timestamp_utc": "2022-05-08T15:52:08.763000+00:00"
+        },
+        "metrics": {
+          "historical_item_ctr": {
+            "log_loss": 0.4541293993129198,
+            "roc_auc": 0.6449106791112094,
+            "average_precision": 0.28584073556359263,
+            "brier_score": 0.14251607514240705
+          },
+          "hist_gradient_boosting": {
+            "log_loss": 0.41880802648622917,
+            "roc_auc": 0.7439639173109528,
+            "average_precision": 0.40739800677768784,
+            "brier_score": 0.13120350394999222
+          }
+        }
+      }
+    }
+  }
+}

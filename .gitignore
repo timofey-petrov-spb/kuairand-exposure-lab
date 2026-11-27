@@ -1,0 +1,8 @@
+.cache/
+.venv/
+run/
+__pycache__/
+*.tar.gz
+*.csv
+*.csv.gz
+*.parquet
