@@ -132,6 +132,18 @@ def user_bootstrap_interval(users, differences):
     return np.quantile(replicates, (0.025, 0.975)).tolist()
 
 
+def make_hist_gradient_boosting():
+    return HistGradientBoostingClassifier(
+        learning_rate=0.08,
+        max_iter=100,
+        max_leaf_nodes=31,
+        min_samples_leaf=100,
+        l2_regularization=1.0,
+        early_stopping=False,
+        random_state=RANDOM_SEED,
+    )
+
+
 def fitted_models(features, outcomes):
     models = {
         "logistic_regression": make_pipeline(
@@ -139,15 +151,7 @@ def fitted_models(features, outcomes):
             StandardScaler(),
             LogisticRegression(max_iter=300, random_state=RANDOM_SEED),
         ),
-        BOOSTING: HistGradientBoostingClassifier(
-            learning_rate=0.08,
-            max_iter=100,
-            max_leaf_nodes=31,
-            min_samples_leaf=100,
-            l2_regularization=1.0,
-            early_stopping=False,
-            random_state=RANDOM_SEED,
-        ),
+        BOOSTING: make_hist_gradient_boosting(),
     }
     for name, model in models.items():
         model.fit(features, outcomes)
@@ -266,6 +270,20 @@ def run(exposures, feature_columns, include_user_history_analysis=False):
     }
 
 
+def read_inputs(features_path, feature_columns_path):
+    config = json.loads(feature_columns_path.read_text(encoding="utf-8-sig"))
+    feature_columns = config.get("model_features") if isinstance(config, dict) else config
+    validate_feature_columns(feature_columns)
+    columns = [*INPUT_COLUMNS, *feature_columns]
+    if features_path.suffix.lower() in (".parquet", ".pq"):
+        exposures = pd.read_parquet(features_path, columns=columns)
+    else:
+        dtypes = {column: "float32" for column in (*feature_columns, BASELINE_COLUMN)}
+        dtypes.update({"split": "category", "user_id": "int64", "timestamp": "int64"})
+        exposures = pd.read_csv(features_path, usecols=columns, dtype=dtypes)
+    return exposures, feature_columns
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--features", type=Path, required=True, help="Candidate features in CSV, CSV.GZ, or parquet")
@@ -278,16 +296,7 @@ def main():
     )
     args = parser.parse_args()
 
-    config = json.loads(args.feature_columns.read_text(encoding="utf-8-sig"))
-    feature_columns = config.get("model_features") if isinstance(config, dict) else config
-    validate_feature_columns(feature_columns)
-    columns = [*INPUT_COLUMNS, *feature_columns]
-    if args.features.suffix.lower() in (".parquet", ".pq"):
-        exposures = pd.read_parquet(args.features, columns=columns)
-    else:
-        dtypes = {column: "float32" for column in (*feature_columns, BASELINE_COLUMN)}
-        dtypes.update({"split": "category", "user_id": "int64", "timestamp": "int64"})
-        exposures = pd.read_csv(args.features, usecols=columns, dtype=dtypes)
+    exposures, feature_columns = read_inputs(args.features, args.feature_columns)
 
     with threadpool_limits(limits=args.threads):
         metrics = run(exposures, feature_columns, include_user_history_analysis=args.user_history_ablation)

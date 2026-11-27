@@ -1,0 +1,135 @@
+{
+  "protocol": {
+    "primary_evaluation": "Original validation split; both estimators use fixed settings and train only on the original training split.",
+    "secondary_evaluation": "Retrospective comparison on the previously evaluated May 5-8 test split, not a fresh holdout.",
+    "primary_metric": "exposure-level log loss",
+    "bootstrap_unit": "user",
+    "bootstrap_replicates": 1000,
+    "bootstrap_seed": 42
+  },
+  "versions": {
+    "catboost": "1.2.10",
+    "scikit-learn": "1.6.1"
+  },
+  "training_coverage": {
+    "rows": 463197,
+    "users": 24142,
+    "positive_rows": 77871,
+    "positive_rate": 0.1681163738107112,
+    "first_timestamp_utc": "2022-04-22T02:42:12.831000+00:00",
+    "last_timestamp_utc": "2022-05-01T15:59:59.646000+00:00"
+  },
+  "model_features": [
+    "global_prior_ctr",
+    "tab_ctr",
+    "tab_log_n",
+    "item_ctr",
+    "item_log_n",
+    "item_seen",
+    "user_ctr",
+    "user_log_n",
+    "user_tab_ctr",
+    "user_tab_log_n",
+    "item_tab_ctr",
+    "item_tab_log_n",
+    "item_last_3d_ctr",
+    "item_last_3d_log_n",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "estimator_parameters": {
+    "hist_gradient_boosting": {
+      "categorical_features": "from_dtype",
+      "class_weight": null,
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.08,
+      "loss": "log_loss",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 100,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 100,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "catboost": {
+      "iterations": 320,
+      "learning_rate": 0.075,
+      "depth": 6,
+      "l2_leaf_reg": 3.0,
+      "loss_function": "Logloss",
+      "thread_count": 4,
+      "random_seed": 42,
+      "verbose": false,
+      "allow_writing_files": false,
+      "task_type": "CPU"
+    }
+  },
+  "validation": {
+    "coverage": {
+      "rows": 304185,
+      "users": 23500,
+      "positive_rows": 55077,
+      "positive_rate": 0.18106415503723064,
+      "first_timestamp_utc": "2022-05-01T16:00:05.899000+00:00",
+      "last_timestamp_utc": "2022-05-04T15:59:59.193000+00:00"
+    },
+    "metrics": {
+      "hist_gradient_boosting": {
+        "log_loss": 0.4222329249303519,
+        "roc_auc": 0.7301401467797344,
+        "average_precision": 0.3868161209493764,
+        "brier_score": 0.1323047163848848
+      },
+      "catboost": {
+        "log_loss": 0.4359819205707914,
+        "roc_auc": 0.7086165064125297,
+        "average_precision": 0.35731326135946906,
+        "brier_score": 0.136037623624313
+      }
+    },
+    "delta_log_loss_catboost_minus_hgb": 0.013748995640439332,
+    "delta_log_loss_95pct_user_bootstrap_interval": [
+      0.013018350536540558,
+      0.014397964610412812
+    ]
+  },
+  "retrospective_test": {
+    "coverage": {
+      "rows": 418677,
+      "users": 24455,
+      "positive_rows": 75986,
+      "positive_rate": 0.18149074346094962,
+      "first_timestamp_utc": "2022-05-04T16:00:01.904000+00:00",
+      "last_timestamp_utc": "2022-05-08T15:52:08.763000+00:00"
+    },
+    "metrics": {
+      "hist_gradient_boosting": {
+        "log_loss": 0.4191551698046737,
+        "roc_auc": 0.7427466677390511,
+        "average_precision": 0.4057768486801767,
+        "brier_score": 0.13130754358089727
+      },
+      "catboost": {
+        "log_loss": 0.4518268479478575,
+        "roc_auc": 0.6934246040200428,
+        "average_precision": 0.3358792353682026,
+        "brier_score": 0.14182457727062864
+      }
+    },
+    "delta_log_loss_catboost_minus_hgb": 0.032671678143184,
+    "delta_log_loss_95pct_user_bootstrap_interval": [
+      0.03130172757767996,
+      0.033989746919148855
+    ]
+  }
+}
